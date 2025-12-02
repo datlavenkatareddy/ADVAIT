@@ -1,0 +1,23 @@
+{
+  "name": "advait-signaling-server",
+  "version": "1.0.0",
+  "description": "WebRTC signaling server for ADVAIT Digital Trust Engine",
+  "main": "signaling-server.js",
+  "scripts": {
+    "start": "node signaling-server.js",
+    "dev": "node signaling-server.js"
+  },
+  "keywords": [
+    "webrtc",
+    "signaling",
+    "socket.io"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.4",
+    "cors": "^2.8.5",
+    "qrcode": "^1.5.3"
+  }
+}

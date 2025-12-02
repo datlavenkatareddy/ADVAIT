@@ -1,0 +1,64 @@
+===========================================
+ADVAIT Digital Trust Engine - RUN STATUS
+===========================================
+
+✅ SIGNALING SERVER: RUNNING
+   - Port: 3001
+   - Status: Healthy
+   - Health Check: http://localhost:3001/health
+   - PID: Check with: ps aux | grep signaling-server
+
+🔄 FASTAPI BACKEND: STARTING
+   - Port: 8000
+   - API Docs: http://localhost:8000/docs (once ready)
+   - Health: http://localhost:8000/health
+
+⚠️ FRONTEND: NEEDS DISK SPACE
+   - Port: 3000
+   - Issue: Disk is 100% full
+   - Action Required: Free disk space, then run:
+     cd frontend
+     npm install --legacy-peer-deps
+     npm run dev
+
+===========================================
+ACCESS POINTS:
+===========================================
+Frontend:    http://localhost:3000 (when running)
+API Docs:    http://localhost:8000/docs
+API Health:  http://localhost:8000/health
+Signaling:   http://localhost:3001/health
+
+===========================================
+TO START REMAINING SERVICES:
+===========================================
+
+1. FastAPI Backend (Terminal):
+   cd backend/fastapi
+   python3 -m uvicorn main:app --host 0.0.0.0 --port 8000
+
+2. Frontend (Terminal - after freeing disk space):
+   cd frontend
+   npm install --legacy-peer-deps
+   npm run dev
+
+===========================================
+TO STOP ALL SERVICES:
+===========================================
+pkill -f "python3.*uvicorn"
+pkill -f "signaling-server"
+pkill -f "vite"
+
+Or by port:
+lsof -ti:8000 | xargs kill
+lsof -ti:3001 | xargs kill
+lsof -ti:3000 | xargs kill
+
+===========================================
+LOGS:
+===========================================
+FastAPI:  tail -f /tmp/advait-fastapi.log
+Signaling: Check terminal or tail -f /tmp/advait-signaling.log
+
+===========================================
+

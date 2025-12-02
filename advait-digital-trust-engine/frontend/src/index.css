@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* ADVAIT Cybersecurity Theme - Dark Mode Primary */
+    --background: 222 47% 4%;
+    --foreground: 180 100% 95%;
+
+    --card: 222 40% 8%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 222 45% 6%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 189 95% 55%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 270 80% 65%;
+    --secondary-foreground: 222 47% 4%;
+
+    --muted: 222 35% 12%;
+    --muted-foreground: 180 20% 65%;
+
+    --accent: 189 95% 55%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 180 100% 95%;
+
+    --border: 222 35% 15%;
+    --input: 222 35% 12%;
+    --ring: 189 95% 55%;
+
+    --radius: 0.75rem;
+
+    /* Custom ADVAIT colors */
+    --cyber-cyan: 189 95% 55%;
+    --cyber-blue: 217 91% 60%;
+    --neon-purple: 270 80% 65%;
+    --deep-space: 222 47% 4%;
+    --tech-gray: 220 10% 25%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(189 95% 55%) 0%, hsl(270 80% 65%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 4%) 0%, hsl(217 50% 8%) 50%, hsl(222 47% 4%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(222 40% 8% / 0.8) 0%, hsl(222 40% 10% / 0.9) 100%);
+    
+    /* Shadows & Effects */
+    --shadow-cyber: 0 0 30px hsl(189 95% 55% / 0.3);
+    --shadow-glow: 0 0 40px hsl(189 95% 55% / 0.5);
+    --shadow-purple: 0 0 30px hsl(270 80% 65% / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background: linear-gradient(180deg, hsl(222 47% 4%) 0%, hsl(217 50% 8%) 50%, hsl(222 47% 4%) 100%);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-[hsl(189,95%,55%)] to-[hsl(270,80%,65%)] bg-clip-text text-transparent;
+  }
+  
+  .border-gradient {
+    border-image: linear-gradient(135deg, hsl(189 95% 55%), hsl(270 80% 65%)) 1;
+  }
+  
+  .cyber-glow {
+    box-shadow: 0 0 30px hsl(189 95% 55% / 0.3);
+  }
+  
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px hsl(189 95% 55% / 0.2);
+  }
+}
